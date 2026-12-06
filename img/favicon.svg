@@ -1,0 +1,8 @@
+<!-- PokéKompass-Zeichen (Design-System 13.4). Farben wie die Tokens bg, ink, accent: ein Favicon kann keine CSS-Variablen lesen. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" shape-rendering="crispEdges">
+  <rect width="10" height="10" fill="#141432"/>
+  <g transform="translate(1 1)">
+    <g fill="#f0e8d8"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="4"/><rect x="7" y="2" width="1" height="4"/><rect x="3" y="4" width="2" height="1"/><rect x="2" y="5" width="2" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="4" height="1"/></g>
+    <g fill="#f8d040"><rect x="5" y="2" width="2" height="1"/><rect x="4" y="3" width="2" height="1"/></g>
+  </g>
+</svg>

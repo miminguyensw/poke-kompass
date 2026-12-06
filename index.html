@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéKompass</title>
+  <meta name="theme-color" content="#141432">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiny5&family=VT323&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Stufe 6: als App aufs iPhone (Safari, „Zum Home-Bildschirm“) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PokéKompass">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Kopfzeile: Logo + gewähltes Spiel -->
+    <header class="appbar">
+      <span class="logo"><i data-icon="compass"></i><span>POKé<b>KOMPASS</b></span></span>
+      <button class="game-chip" id="gameChip" aria-haspopup="dialog">…</button>
+    </header>
+
+    <!-- Reiter -->
+    <nav class="tabs" aria-label="Bereiche">
+      <button data-view="gegner">GEGNER</button>
+      <button data-view="team">TEAM</button>
+      <button data-view="coach">COACH</button>
+      <button data-view="karte">KARTE</button>
+    </nav>
+
+    <!-- Suche mit Vorschlagsliste -->
+    <div class="search-wrap" id="searchWrap">
+      <label class="search">
+        <i data-icon="search"></i>
+        <input id="search" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Gegner suchen…" aria-label="Pokémon suchen"
+               role="combobox" aria-expanded="false" aria-controls="suggestions">
+      </label>
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+    </div>
+
+    <!-- Hier zeichnet app.js den Inhalt hinein -->
+    <main id="content" aria-live="polite"></main>
+  </div>
+
+  <!-- Spielauswahl als Dialog -->
+  <dialog id="gameDialog" class="sheet">
+    <div class="sheet-head">
+      <h2>WAS SPIELST DU?</h2>
+      <button class="close" id="closeDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="gameList"></div>
+  </dialog>
+
+  <!-- Team-Pokémon hinzufügen oder ändern -->
+  <dialog id="teamDialog" class="sheet" aria-labelledby="teamDialogTitle">
+    <div class="sheet-head">
+      <h2 id="teamDialogTitle">NEU IM TEAM</h2>
+      <button class="close" id="closeTeamDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="teamDialogBody"></div>
+  </dialog>
+
+  <!-- Attacken eines Team-Pokémon ändern (Coach) -->
+  <dialog id="moveDialog" class="sheet" aria-labelledby="moveDialogTitle">
+    <div class="sheet-head">
+      <h2 id="moveDialogTitle">ATTACKEN</h2>
+      <button class="close" id="closeMoveDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="moveDialogBody"></div>
+  </dialog>
+
+  <!-- Team mitnehmen: QR-Code und Link (Stufe 6) -->
+  <dialog id="shareDialog" class="sheet" aria-labelledby="shareDialogTitle">
+    <div class="sheet-head">
+      <h2 id="shareDialogTitle">TEAM MITNEHMEN</h2>
+      <button class="close" id="closeShareDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="shareDialogBody"></div>
+  </dialog>
+
+  <!-- Team aus einem Link übernehmen (Stufe 6) -->
+  <dialog id="importDialog" class="sheet" aria-labelledby="importDialogTitle">
+    <div class="sheet-head">
+      <h2 id="importDialogTitle">TEAM ÜBERNEHMEN?</h2>
+      <button class="close" id="closeImportDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="importDialogBody"></div>
+  </dialog>
+
+  <!-- Item-Steckbrief (Stufe 5c) -->
+  <dialog id="itemDialog" class="sheet" aria-labelledby="itemDialogTitle">
+    <div class="sheet-head">
+      <h2 id="itemDialogTitle">ITEM</h2>
+      <button class="close" id="closeItemDialog" aria-label="Schließen"><i data-icon="x"></i></button>
+    </div>
+    <div id="itemDialogBody"></div>
+  </dialog>
+
+  <!-- Reihenfolge wichtig: erst Daten & Regeln, dann die App -->
+  <script src="data/pokemon.js"></script>
+  <script src="data/places.js"></script>
+  <script src="data/maps.js"></script>
+  <script src="data/extras.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/team.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/evolution.js"></script>
+  <script src="js/advisor.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/offline.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
