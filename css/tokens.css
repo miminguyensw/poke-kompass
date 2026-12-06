@@ -1,0 +1,84 @@
+/* =====================================================================
+   tokens.css – Design-System „Nachtschicht 2“ (siehe design/DESIGN-SYSTEM.md)
+   EINZIGE Stelle für Farben. App (index.html) und Mockup binden diese Datei ein.
+   Alle Werte im GBA-Raster: jeder Kanal ein Vielfaches von 8.
+   ===================================================================== */
+:root {
+  /* Flächen: drei Ebenen */
+  --bg:          #141432;  /* Seite */
+  --bg-dots:     #20204a;  /* Punktmuster */
+  --surface-1:   #1c1e46;  /* Box, Dialog, Tabs */
+  --surface-2:   #282c5c;  /* eingelassen: Karten, Eingabe, Sprite-Feld */
+  --surface-3:   #363a74;  /* Hover, gedrückt */
+
+  /* Linien und Tiefe */
+  --frame:       #f0e8d8;  /* heller Rahmen: äußere Boxen, Bedienelemente */
+  --line-soft:   #3c4080;  /* innere Rahmen, Trennlinien */
+  --extrude:     #3c4080;  /* Block-Schatten */
+
+  /* Text */
+  --ink:         #f0e8d8;  /* Haupttext */
+  --ink-2:       #a8a8d0;  /* Sekundärtext, Hinweise */
+  --ink-3:       #6c6c9c;  /* nur Deko oder deaktiviert */
+  --ink-light:   #f8f8f8;  /* heller Text auf dunklen Typfarben */
+
+  /* Akzent: Du / Jetzt / Auswahl / Hauptaktion */
+  --accent:      #f8d040;
+  --accent-ink:  #101028;  /* Text auf Gelb und allen hellen Flächen */
+  --accent-dark: #b08818;  /* Extrusion gelber Buttons */
+
+  /* Info: Daten zum Nachschlagen (TM-Nummern, Werte-Balken) */
+  --info:        #78c8f0;
+
+  /* Bewertung */
+  --good:        #58d878;
+  --warn:        #f8a048;
+  --bad:         #f87888;
+
+  /* Bewegung (Design-System 7): immer in Takten, nie weich */
+  --tick:        120ms steps(2);   /* Hover, Farbwechsel */
+  --tick-slow:   240ms steps(3);   /* Einblenden von Inhalt */
+
+  /* Spielbezug – app.js überschreibt das pro Spiel (Farbe aus PK.GAMES) */
+  --edition:     #30a068;
+
+  /* Schriften */
+  --pixel: "Tiny5", ui-monospace, monospace;   /* entschieden 04.12.2026, nur 16/24px */
+  --text:  "VT323", ui-monospace, monospace;
+
+  /* Schriftgrößen (D2) – Tiny5 nur in Vielfachen von 8 scharf */
+  --t-label: 16px;   /* Pixel: Reiter, Tags, Typen, Box-Titel, Buttons */
+  --t-title: 24px;   /* Pixel: Logo, Pokémon-Name, „SCHICK …“ */
+  --t-small: 20px;   /* VT323: Hinweise, Begründungen */
+  --t-body:  24px;   /* VT323: Fließtext, Listen */
+  --t-big:   32px;   /* VT323: Multiplikatoren, große Zahlen */
+
+  /* Abstände (D2) – Grundeinheit 4px, Takt 8px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;   /* Box-Innenabstand, Abstand zwischen Boxen, Seitenrand */
+  --s-6: 24px;
+}
+
+/* ---------- Typ-Abzeichen: Hintergrund + feste Textfarbe (≥ 4,5:1) ----------
+   Klassennamen = englische Typ-Schlüssel aus PK.TYPE_INFO (js/rules.js).
+   Die Farben stehen NUR hier. */
+.t-normal   { background: #989878; color: var(--accent-ink); }
+.t-fire     { background: #f08030; color: var(--accent-ink); }
+.t-water    { background: #6090f0; color: var(--accent-ink); }
+.t-electric { background: #d8b018; color: var(--accent-ink); }
+.t-grass    { background: #78c850; color: var(--accent-ink); }
+.t-ice      { background: #70c8c0; color: var(--accent-ink); }
+.t-fighting { background: #c03028; color: var(--ink-light); }
+.t-poison   { background: #a040a0; color: var(--ink-light); }
+.t-ground   { background: #c8a048; color: var(--accent-ink); }
+.t-flying   { background: #9080d8; color: var(--accent-ink); }
+.t-psychic  { background: #f85888; color: var(--accent-ink); }
+.t-bug      { background: #90a818; color: var(--accent-ink); }
+.t-rock     { background: #a89038; color: var(--accent-ink); }
+.t-ghost    { background: #705898; color: var(--ink-light); }
+.t-dragon   { background: #7038f8; color: var(--ink-light); }
+.t-dark     { background: #705848; color: var(--ink-light); }
+.t-steel    { background: #9090a8; color: var(--accent-ink); }
+.t-fairy    { background: #d888b0; color: var(--accent-ink); }

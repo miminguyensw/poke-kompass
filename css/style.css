@@ -1,0 +1,447 @@
+/* =====================================================================
+   style.css – Stil „Nachtschicht 2“
+   Farben, Schriften, Schriftgrößen (--t-*) und Abstände (--s-*) kommen aus
+   css/tokens.css (design/DESIGN-SYSTEM.md). Hier keine festen Pixel-Schriftgrößen.
+   Hier keine Hex-Werte: eine Änderung in tokens.css färbt die ganze App um.
+   ===================================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  background-image: radial-gradient(var(--bg-dots) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: var(--ink); font-family: var(--text); font-size: var(--t-body); line-height: 1.2;
+  min-height: 100vh;
+}
+b { color: var(--ink); font-weight: normal; }
+b.you, .you { color: var(--accent); }   /* Gelb nur für „Du / Auswahl“ */
+.nb { white-space: nowrap; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.app { max-width: 480px; margin: 0 auto; padding: 16px 16px 48px; }
+
+/* ---------- Kopf ---------- */
+.appbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--s-4); }
+.logo { flex: none; display: inline-flex; align-items: center; gap: 4px; font-family: var(--pixel); font-size: var(--t-title); text-transform: uppercase; }
+/* Logo-Zeichen (13.4): 16 px wie alle Icons, so hoch wie die Großbuchstaben */
+.logo b { color: var(--accent); }
+.game-chip {
+  font-family: var(--pixel); font-size: var(--t-label); padding: 7px 9px; text-transform: uppercase;
+  padding-left: 18px; color: var(--ink); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude);
+  background: linear-gradient(90deg, var(--edition) 0 8px, var(--surface-1) 8px);   /* Editionsstreifen */
+  max-width: 55%; min-width: 0; min-height: 44px; text-align: left; line-height: 1.2;   /* min-width 0: darf neben dem Logo schrumpfen */
+}
+.game-chip { display: grid; grid-template-columns: auto auto; column-gap: 2px; align-items: center; padding-left: 14px; padding-right: 4px; }   /* schmal halten: neben Logo-Zeichen muss „KARMESIN /“ passen */
+.game-chip .chev { grid-column: 2; grid-row: 1 / span 2; }
+.game-chip .l { grid-column: 1; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* eine Zeile je Spielname */
+/* Gedrückt (7): alles Antippbare rutscht sofort 2 px in seinen Schatten */
+.game-chip:active, .pressable:active, .cell:active, .expand:active, .slots .ms:active, .game:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--extrude); }
+.btn.go:active { box-shadow: 2px 2px 0 var(--accent-dark); }
+.tabs button:active { transform: none; box-shadow: none; background: var(--surface-3); }   /* Reiter sitzen im Rahmen: gedrückt = heller */
+
+.tabs { display: flex; margin-bottom: var(--s-4); border: 4px solid var(--frame); box-shadow: 6px 6px 0 var(--extrude); }
+.tabs span, .tabs button { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 2px; font-family: var(--pixel); font-size: var(--t-label); background: var(--surface-1); text-transform: uppercase; }
+.tabs > * + * { border-left: 3px solid var(--frame); }
+.tabs button { border-top: 0; border-right: 0; border-bottom: 0; }
+.tabs button:first-child { border-left: 0; }
+.tabs .on { background: var(--accent); color: var(--accent-ink); }
+.tabs .soon { color: var(--ink-2); gap: 4px; }
+.tabs .soon .icon { color: var(--ink-3); }
+
+/* ---------- Suche ---------- */
+.search-wrap { position: relative; margin-bottom: var(--s-4); }
+.search { display: flex; align-items: center; gap: 8px; background: var(--surface-2); border: 3px solid var(--frame); padding: 6px 10px; font-size: var(--t-body); }
+.search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: inherit; caret-color: var(--accent); }
+.search input::placeholder { color: var(--ink-2); }
+.search:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.suggestions {
+  position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 6px); list-style: none;
+  background: var(--surface-1); border: 3px solid var(--frame); box-shadow: 6px 6px 0 var(--extrude); max-height: 60vh; overflow-y: auto;
+}
+.suggestions li { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; }
+.suggestions li + li { border-top: 2px dotted var(--line-soft); }
+.suggestions li[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.suggestions .nr { color: var(--ink-2); }
+.suggestions li[aria-selected="true"] .nr { color: var(--accent-ink); }
+.suggestions .empty { color: var(--ink-2); cursor: default; }
+
+/* ---------- Boxen ---------- */
+.box { background: var(--surface-1); border: 4px solid var(--frame); box-shadow: 6px 6px 0 var(--extrude); padding: var(--s-4); }
+.box + .box, .box + details, details + .box { margin-top: var(--s-4); }
+.box h3, summary { font-family: var(--pixel); font-weight: normal; font-size: var(--t-label); color: var(--ink-2); text-transform: uppercase; }
+/* Titelstreifen (D3, Design-System 6.3): randlos bis zum Rahmen, Tags rechts */
+.box > h3:first-child { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2);
+  margin: calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) var(--s-3); padding: var(--s-2) var(--s-4);
+  background: var(--surface-2); border-bottom: 2px solid var(--line-soft); color: var(--ink); }
+.box > h3:first-child .tag { margin-left: 0; }
+.hint { font-size: var(--t-small); color: var(--ink-2); margin-top: 8px; }
+/* Pixel-Icons (13.2, js/icons.js): 8×8-Raster in 16×16, Farbe = Textfarbe */
+.icon { display: inline-block; width: 16px; height: 16px; vertical-align: -2px; flex: none; }
+.icon.big { width: 32px; height: 32px; }   /* „+“-Zelle */
+.search .icon { color: var(--ink-2); }
+.now .blink .icon { vertical-align: -3px; }
+
+/* Pokémon-Kopf */
+.mon { display: flex; gap: var(--s-3); align-items: center; }
+/* Sprites nur ganzzahlig skaliert (D4, Design-System 6.5): Rahmen .thumb, fitSprite() in app.js setzt die Größe */
+.thumb { display: block; width: var(--w, var(--size, 64px)); height: var(--size, 64px); position: relative; overflow: hidden; flex: none; }
+.thumb img:not([src]) { visibility: hidden; }   /* kein kaputtes Bild-Symbol, solange das Bild fehlt */
+.thumb img { position: absolute; image-rendering: pixelated; max-width: none; display: block; }   /* Lage und Größe: js/sprites.js */
+.thumb img.smooth { image-rendering: auto; }   /* große Grafiken (Let's Go) weich verkleinern, nicht pixelig */
+.sprite { --size: 132px; background: var(--surface-2); border: 2px solid var(--line-soft); }   /* Ebene C; 128 px innen = 2× Gen-3-Sprite */
+/* Pokémon-Kopf: Name im Titelstreifen, rechts Nummer, Typen und eine nützliche Zeile */
+.box > h3.mon-title:first-child { font-size: var(--t-title); }
+.mon-info { min-width: 0; }
+.mon-info .line { font-size: var(--t-small); color: var(--ink-2); margin-top: var(--s-1); line-height: 1.2; }
+.mon-info .line b { color: var(--ink); }
+.lvbar { height: 8px; margin-top: var(--s-1); background: var(--surface-2); border: 2px solid var(--line-soft); }
+.lvbar i { display: block; height: 100%; background: var(--info); }
+.mon .nr { color: var(--ink-2); font-size: var(--t-small); }
+.mon .name { font-family: var(--pixel); font-size: var(--t-title); margin: 4px 0 2px; word-break: break-word; text-transform: uppercase; }
+.mon .en { color: var(--ink-2); font-size: var(--t-small); margin-bottom: 6px; }
+
+/* Typ-Abzeichen */
+.type {
+  display: inline-block; font-family: var(--pixel); font-size: var(--t-label); padding: 5px 7px; margin: 0 4px 4px 0;
+  border: 2px solid rgba(0,0,0,.35);   /* Farbe + Textfarbe: .t-<typ> in tokens.css */ text-transform: uppercase; vertical-align: middle;
+}
+
+/* Effektivität */
+.row { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+.row + .row { border-top: 2px dotted var(--line-soft); }
+.mult { font-family: var(--text); font-size: var(--t-big); line-height: 1; width: 48px; flex: none; text-align: center; white-space: nowrap; }
+/* Gestapelter Bruch (1 über 2), optisch so groß wie die „2“ in „2×“ */
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-right: 2px;
+  font-family: var(--text); font-size: var(--t-small); line-height: .7; }
+.frac i { font-style: normal; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* nur für Screenreader */
+.frac i:first-child { border-bottom: 2px solid currentColor; padding: 0 2px 2px; margin-bottom: 2px; }
+.mult.z { background: var(--bad); color: var(--accent-ink); font-size: var(--t-big); padding: 1px 0; }
+.mult.g { color: var(--good); }
+.mult.w { color: var(--warn); }
+.mult.b { color: var(--bad); }
+
+/* Kampfprofil */
+.fact { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: baseline; padding: 6px 0; }
+.fact + .fact { border-top: 2px dotted var(--line-soft); }
+.fact .ic { display: flex; align-items: center; justify-content: center; height: 24px; color: var(--ink-2); align-self: start; }
+.gen-note { margin-top: 10px; padding: 8px 10px; border: 2px dashed var(--edition); font-size: var(--t-small); }
+.gen-note .tag { font-family: var(--pixel); font-size: var(--t-label); background: var(--edition); color: var(--accent-ink); padding: 2px 4px; margin-right: 6px; text-transform: uppercase; }
+
+/* Rohwerte zum Aufklappen */
+details { background: var(--surface-1); border: 4px solid var(--frame); box-shadow: 6px 6px 0 var(--extrude); padding: 0 var(--s-4) var(--s-3); }
+summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; cursor: pointer; list-style: none;
+  margin: 0 calc(-1 * var(--s-4)) calc(-1 * var(--s-3)); padding: var(--s-2) var(--s-4); background: var(--surface-2); color: var(--ink); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-open) center / 16px no-repeat; mask: var(--i-open) center / 16px no-repeat; color: var(--ink-2); }
+details[open] summary::after { -webkit-mask-image: var(--i-close); mask-image: var(--i-close); }
+details[open] summary { margin-bottom: var(--s-3); border-bottom: 2px solid var(--line-soft); }
+.stat { display: grid; grid-template-columns: 64px 40px 1fr; gap: 8px; align-items: center; font-size: var(--t-small); margin-top: 6px; }
+.bar { height: 10px; background: var(--surface-2); border: 2px solid var(--line-soft); }
+.bar i { display: block; height: 100%; background: var(--info); }
+
+/* Regeln / Startbildschirm */
+.rule { display: grid; grid-template-columns: 20px 1fr; gap: 6px; font-size: var(--t-body); margin-bottom: 5px; }
+.rule::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-cursor) center / 16px no-repeat; mask: var(--i-dot) center / 16px no-repeat; color: var(--ink-2); margin-top: 6px; }   /* Pixel-Punkt, Cursor nur für Auswahl */
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.quick button { background: var(--surface-2); border: 3px solid var(--frame); min-height: 44px; padding: 4px 14px; font-size: var(--t-body); box-shadow: 4px 4px 0 var(--extrude); }
+.note-out { border-color: var(--warn); }
+.note-out .icon { color: var(--warn); }
+
+/* Laden & Fehler */
+.loading { font-family: var(--pixel); font-size: var(--t-label); text-align: center; padding: 24px; animation: blink 1s steps(1) infinite; text-transform: uppercase; }
+@keyframes blink { 50% { opacity: .3; } }
+.error { border-color: var(--bad); }
+.box.error > h3:first-child { color: var(--bad); }
+/* Zustände (6.19): Platzhalter in Endgröße, damit beim Laden nichts springt */
+.skel { background: var(--surface-2); }
+.skel-line { height: 20px; background: var(--surface-2); margin: 10px 0; }
+.state-p { font-size: var(--t-body); margin-bottom: var(--s-3); }
+
+/* ---------- Spielauswahl-Dialog ---------- */
+.sheet {
+  margin: auto; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  background: var(--surface-1); color: var(--ink); border: 4px solid var(--frame); box-shadow: 8px 8px 0 var(--extrude); padding: var(--s-4);
+}
+.sheet::backdrop { background: rgba(5, 5, 13, .75); }
+/* Dialogkopf als Titelstreifen (wie .box > h3, Design-System 6.18) */
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2);
+  margin: calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) var(--s-3); padding: 0 0 0 var(--s-4);
+  background: var(--surface-2); border-bottom: 2px solid var(--line-soft); }
+.sheet h2 { font-family: var(--pixel); font-weight: normal; font-size: var(--t-label); color: var(--ink); text-transform: uppercase; }
+.sheet .close { background: none; border: 0; font-size: var(--t-body); min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.gen { padding: 8px 0; }
+.gen + .gen { border-top: 2px dotted var(--line-soft); }
+.gen .g { font-family: var(--pixel); font-size: var(--t-label); color: var(--ink-2); margin-bottom: 6px; text-transform: uppercase; }
+.game {
+  display: inline-block; font-size: var(--t-body); min-height: 44px; padding: 4px 12px; margin: 0 var(--s-2) var(--s-2) 0;
+  background: none; border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); text-align: left;   /* antippbar = Ebene B */
+}
+.game[aria-pressed="true"] { background: var(--edition); border-color: var(--frame); color: var(--accent-ink); }
+
+/* ---------- Coach (Stufe 3a) ---------- */
+.switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); margin-bottom: var(--s-4); }   /* 3 pro Reihe wie das Team; ganze Sprites */
+.switch button { height: 70px; display: grid; place-items: center; padding: 0; background: var(--surface-1); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); }
+.switch button.on { border-color: var(--accent); background: var(--surface-2); }
+.switch .thumb { --w: 100%; pointer-events: none; }   /* volle Feldbreite: breite Pokémon passen ganz */
+.timeline { list-style: none; }
+.timeline li { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: baseline; padding: 5px 0; font-size: var(--t-body); }
+.timeline .lvl { font-family: var(--pixel); font-size: var(--t-label); color: var(--ink-2); text-transform: uppercase; }
+.timeline li.done { color: var(--ink-2); }
+.timeline li.next .lvl { color: var(--accent); }   /* nächster Schritt = „Jetzt“ */
+.timeline li.star .lvl { color: var(--good); }    /* Top-Attacke, lernt es selbst = lohnt */
+.timeline li .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; margin-left: 4px; vertical-align: 3px; color: var(--accent-ink); text-transform: uppercase; }
+.tag.auto { background: var(--good); }   /* lernt die Top-Attacke von selbst */
+/* „Du bist hier“ (6.10): blinkender Menü-Cursor, dahinter gelbe Linie */
+.now { display: flex; align-items: center; gap: var(--s-2); font-family: var(--pixel); font-size: var(--t-label); color: var(--accent); margin: var(--s-1) 0; text-transform: uppercase; }
+.now::after { content: ""; flex: 1; border-top: 3px solid var(--accent); }
+.now .blink { animation: blink 1s steps(1) infinite; }
+.more { display: block; font-size: var(--t-small); color: var(--ink-2); margin-bottom: 4px; }
+/* Aufklapp-Schaltfläche („7 frühere Attacken“, „24 weitere“): antippbar = Ebene B */
+.expand { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 44px; padding: 0 var(--s-3); margin: var(--s-2) 0;
+  background: var(--surface-2); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); font-family: var(--text); font-size: var(--t-small); color: var(--ink); text-align: left; cursor: pointer; }
+.expand::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-open) center / 16px no-repeat; mask: var(--i-open) center / 16px no-repeat; color: var(--ink-2); }
+.expand[aria-expanded="true"]::before { -webkit-mask-image: var(--i-close); mask-image: var(--i-close); }
+.moveset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ms { background: var(--surface-2); border: 2px solid var(--line-soft); padding: 6px 8px; min-width: 0; text-align: left; position: relative; }   /* Ebene C, nicht antippbar */
+.moveset .ms { padding: var(--s-2) var(--s-2) var(--s-2) 14px; }
+.ms > .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }   /* Typ-Streifen (6.11), Farbe über .t-* */
+.ms .mn { font-size: var(--t-body); line-height: 1; overflow-wrap: anywhere; hyphens: auto; }   /* lange Namen wie Aquadurchstoß umbrechen statt abschneiden */
+.ms .why { display: block; font-size: var(--t-small); color: var(--ink-2); line-height: 1.1; margin-top: var(--s-1); }
+.ms .hits { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: var(--s-1); }
+.ms .hits .type { margin: 0; padding: 1px 4px; border-width: 1px; }   /* Mini-Abzeichen: neu abgedeckte Typen */
+.ms .src { font-family: var(--pixel); font-size: var(--t-label); color: var(--info); margin-top: var(--s-2); line-height: 1.5; text-transform: uppercase; white-space: pre-line; }   /* „TM26“ und „oder Lv 52“ je eine Zeile */
+.ms .src.ok { color: var(--good); }
+.tag.est { background: var(--ink-2); }
+.tag.own { background: var(--accent); }
+.box h3 .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; margin-left: 4px; vertical-align: 1px; color: var(--accent-ink); text-transform: uppercase; }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slots .ms { font-size: var(--t-body); min-height: 48px; border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); }   /* antippbar = Ebene B */
+.slots .pick-me { border-color: var(--accent); background: var(--surface-3); }
+.slots .pick-me::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-cursor) center / 16px no-repeat; mask: var(--i-cursor) center / 16px no-repeat; margin-right: 6px; vertical-align: -1px; color: var(--accent); }
+.off { color: var(--ink-2); }
+.lvlno { font-family: var(--pixel); font-size: var(--t-label); color: var(--ink-2); text-transform: uppercase; }
+.mv.opt { width: 100%; min-height: 44px; background: none; border: 0; border-top: 2px dotted var(--line-soft); text-align: left; }
+h3.sub + .mv.opt { border-top: 0; }
+.mv.opt { position: relative; padding-left: 18px; }
+.mv.opt:focus-visible { background: var(--surface-3); }
+.mv.opt:focus-visible::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-cursor) center / 16px no-repeat; mask: var(--i-cursor) center / 16px no-repeat; position: absolute; left: 0; color: var(--accent); }   /* Menü-Cursor (6.8) */
+
+/* ---------- Team (Stufe 2) ---------- */
+[hidden] { display: none !important; }
+.boxgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cell {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 112px; min-width: 0;
+  background: var(--surface-2); border: 3px solid var(--frame); padding: 4px 2px 6px; box-shadow: 4px 4px 0 var(--extrude);
+}
+.cell .thumb { --w: 100%; }
+.cell .cn { font-family: var(--text); font-size: var(--t-small); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* VT323: lange Namen passen */
+.cell .lv { font-size: var(--t-small); }
+.cell.add { border: 3px dashed var(--frame); color: var(--ink); font-family: var(--pixel); font-size: var(--t-title); box-shadow: 4px 4px 0 var(--extrude); text-transform: uppercase; }   /* freier Platz, aber antippbar = Ebene B */
+
+.send { font-family: var(--pixel); font-size: var(--t-title); margin-bottom: 8px; line-height: 1.4; text-transform: uppercase; }
+.pick { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; padding: 8px 0; }
+.pick + .pick { border-top: 2px dotted var(--line-soft); }
+.pick .thumb { --size: 64px; }
+.pick .pn { font-size: var(--t-body); }
+.pick .pm { font-size: var(--t-small); color: var(--ink-2); }
+.pick.first { background: var(--surface-2); border: 3px solid var(--accent); padding: 6px 8px; margin: 0 -4px; }
+.pick.first + .pick { border-top: none; }
+.pick .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; margin-left: 2px; vertical-align: 2px; color: var(--accent-ink); white-space: nowrap; text-transform: uppercase; }
+.tag.safe { background: var(--good); }
+.tag.risk { background: var(--warn); }
+.tag.no { background: var(--bad); }
+.tag.unclear { background: var(--ink-2); }
+#teamPick > .box, #teamPick + .box, #evoBox > .box, #evoBox + .box, #evoBox + details, #coachEvo > .box, #coachEvo + .box { margin-top: var(--s-4); }
+.box .loading { padding: 8px; }
+
+.sheet .search { margin-bottom: 4px; }
+.suggestions.inline { position: static; box-shadow: none; margin-bottom: 8px; max-height: 40vh; }
+.sheet .mon { margin-top: 12px; }
+.sheet .sub { font-family: var(--pixel); font-weight: normal; font-size: var(--t-label); color: var(--ink-2); margin: 16px 0 6px; text-transform: uppercase; }
+.stepper { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.stepper .lbl { font-family: var(--pixel); font-size: var(--t-label); color: var(--ink-2); flex: 1; text-transform: uppercase; }
+.stepper .st { width: 44px; height: 44px; background: var(--surface-2); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); font-family: var(--pixel); font-size: var(--t-title); text-transform: uppercase; }
+.stepper .val {
+  width: 64px; height: 44px; text-align: center; font-family: var(--pixel); font-size: var(--t-title); color: var(--accent);
+  background: var(--surface-2); border: 3px solid var(--frame); -moz-appearance: textfield; text-transform: uppercase; }
+.stepper .val::-webkit-inner-spin-button, .stepper .val::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mv { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; font-size: var(--t-body); }
+.mv + .mv { border-top: 2px dotted var(--line-soft); }
+.mv .type { margin: 0; }
+.actions { display: flex; gap: 10px; margin-top: var(--s-4); }
+.btn { flex: 1; min-height: 48px; padding: 8px 6px; font-family: var(--pixel); font-size: var(--t-label); background: var(--surface-1); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); text-transform: uppercase; }
+.btn.go { background: var(--accent); color: var(--accent-ink); box-shadow: 4px 4px 0 var(--accent-dark); }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Bewegung (Design-System 7): Sprünge in Takten, nie weich ===== */
+.pressable, .game-chip, .cell, .expand, .slots .ms, .game, .mv.opt, .tabs button { transition: border-color var(--tick), background-color var(--tick); }
+/* Hover nur mit Maus: Rahmen gelb (Bedienelemente) oder Fläche heller (Listen) */
+@media (hover: hover) {
+  .pressable:not(.go):hover, .game-chip:hover, .cell:hover, .expand:hover, .slots .ms:hover, .game:hover { border-color: var(--accent); }
+  .tabs button:not(.on):hover, .mv.opt:hover { background: var(--surface-3); }
+  .mv.opt:hover::before { content: ""; display: inline-block; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i-cursor) center / 16px no-repeat; mask: var(--i-cursor) center / 16px no-repeat; position: absolute; left: 0; color: var(--accent); }
+  .suggestions li:not(.empty):hover { background: var(--accent); color: var(--accent-ink); }
+  .suggestions li:not(.empty):hover .nr { color: var(--accent-ink); }
+}
+/* Idle-Hüpfen: gewähltes Pokémon im Umschalter und im Kopf, eine Pixelstufe, 2 Takte in 0,5 s */
+.switch button.on img, .sprite img { animation: hop .5s steps(1) infinite; }
+@keyframes hop { 50% { transform: translateY(-2px); } }
+.thumb img.no-hop { animation: none; }   /* füllt den Rahmen ganz: still statt oben abgeschnitten */
+/* Einblenden: neue Boxen wischen nach einem Wechsel in 3 Takten von oben auf (app.js setzt .enter) */
+.enter .box, .enter details { animation: wipe var(--tick-slow) both; }
+@keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-8px); } }
+/* Name tippt sich ein: blinkender Strich am Ende */
+.typing::after { content: "▌"; color: var(--ink-2); animation: blink 1s steps(1) infinite; }
+
+/* Wer weniger Bewegung möchte (Systemeinstellung), sieht alles still */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Stufe 3b: Training, TM-Merkliste, freie Moveset-Plätze (Design-System 6.11, 6.16) ===== */
+.tag.once { background: var(--warn); }
+.ms.free { border-style: dashed; background: none; padding-left: var(--s-2); }
+.ms.free .why { color: var(--ink-2); }
+.vit { list-style: none; margin: 0 0 var(--s-2); padding: 0; display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.vit li { font-size: var(--t-small); padding: 2px 8px; border: 2px solid var(--line-soft); }
+.vit .yes { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.vit .meh { color: var(--ink-2); border-style: dashed; }   /* kein --ink-3 für Inhalt (12.8) */
+.vit-key { display: flex; gap: var(--s-3); font-size: var(--t-small); color: var(--ink-2); margin-bottom: var(--s-2); }
+.vit-key i { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line-soft); margin-right: 4px; vertical-align: -1px; }
+.vit-key .k-yes { background: var(--good); border-color: var(--good); }
+.vit-key .k-meh { border-style: dashed; }
+.kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px; font-size: var(--t-body); padding: 4px 0; margin-top: var(--s-2); }
+.kv > span:first-child { color: var(--ink-2); }
+.tm { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-2); align-items: baseline; padding: 7px 0; }
+.tm + .tm { border-top: 2px dotted var(--line-soft); }
+.tm .no { font-family: var(--pixel); font-size: var(--t-label); text-transform: uppercase; line-height: 1.3; }
+.tm .no small { display: block; font-size: var(--t-label); }   /* Status-Wort: Farbe trägt nie allein */
+.tm .no.good { color: var(--good); }
+.tm .no.warn { color: var(--warn); }
+.tm .no.bad { color: var(--bad); }
+.tm .tt { font-size: var(--t-body); }
+.tm .td { font-size: var(--t-small); color: var(--ink-2); }
+.kv .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; margin-left: 4px; vertical-align: 2px; color: var(--accent-ink); text-transform: uppercase; }
+.tm .to { display: inline-block; }   /* „→ Pokémon“ bleibt zusammen, rutscht nur als Ganzes in die nächste Zeile */
+
+/* ===== Stufe 6 · Aufs iPhone, offline, Team mitnehmen ===== */
+.steps { list-style: none; }
+.steps li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s-2); align-items: center; padding: 6px 0; font-size: var(--t-body); }
+.steps li + li { border-top: 2px dotted var(--line-soft); }
+.steps .n { font-family: var(--pixel); font-size: var(--t-title); color: var(--accent); }
+.steps .icon { vertical-align: -2px; color: var(--info); }
+.box h3 .loading { padding: 0; text-align: left; }
+.prog { display: grid; grid-template-columns: 112px 1fr 72px; gap: var(--s-2); align-items: center; font-size: var(--t-small); margin-top: 6px; }
+.prog .c { text-align: right; color: var(--ink-2); }
+.btn .icon { vertical-align: -3px; margin-right: 4px; }
+.qr { width: 192px; max-width: 100%; aspect-ratio: 1; margin: var(--s-2) auto var(--s-3); background: var(--ink); }
+.qr svg { width: 100%; height: 100%; display: block; }
+.link { font-size: var(--t-small); color: var(--info); word-break: break-all; background: var(--surface-2); border: 2px solid var(--line-soft); padding: 6px 8px; user-select: all; -webkit-user-select: all; }
+.mini { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-2) 0; }
+.mini .thumb { --size: 56px; --w: 56px; background: var(--surface-2); border: 2px solid var(--line-soft); }
+.sheet .search.paste { margin-top: var(--s-4); }   /* Link einfügen: der Platzhalter ist die Beschriftung */
+
+/* ===== Stufe E · Entwicklungen ===== */
+.evo { list-style: none; }
+.evo li { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-3); align-items: center; padding: 4px 0; }
+.evo li + li { border-top: 2px dotted var(--line-soft); }
+.evo li.sub { padding-left: var(--s-4); grid-template-columns: 16px 56px 1fr; }
+.evo li.sub > .icon { color: var(--ink-2); }
+.evo .thumb { --size: 56px; --w: 56px; background: var(--surface-2); border: 2px solid var(--line-soft); }
+.evo .en { font-size: var(--t-body); }
+.evo .how { font-size: var(--t-small); color: var(--info); }
+.evo li.me .thumb { border-color: var(--accent); }
+.evo .here { font-family: var(--pixel); font-size: var(--t-label); color: var(--accent); text-transform: uppercase; }
+.evo-say { font-size: var(--t-body); margin-bottom: var(--s-1); }
+.evo-say + .line { font-size: var(--t-small); color: var(--ink-2); margin-bottom: var(--s-3); }
+.nw { white-space: nowrap; }
+
+/* ===== „Wer gegen …?“: Zeilen antippbar (öffnen den Coach) – Klick-Regel: heller Rahmen + Extrusion ===== */
+button.pick { width: 100%; grid-template-columns: 64px 1fr 16px; text-align: left; color: inherit; font: inherit;
+  background: var(--surface-2); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); padding: 6px 8px; margin: 0 0 var(--s-2); }
+button.pick + button.pick, button.pick.first + button.pick { border-top: 3px solid var(--frame); }
+button.pick.first { border-color: var(--accent); margin: 0 0 var(--s-2); }
+button.pick .go { color: var(--ink-2); }
+
+/* ===== Stufe 4 · Team-Berater ===== */
+#teamCheck > .box, #teamCheck + .box { margin-top: var(--s-4); }
+.risk-row { display: grid; grid-template-columns: 96px 1fr; gap: var(--s-2); align-items: start; padding: 6px 0; }
+.risk-row + .risk-row { border-top: 2px dotted var(--line-soft); }
+.risk-row .type { margin: 0; text-align: center; }
+.risk-row .rt { font-size: var(--t-body); }
+.risk-row .rs { font-size: var(--t-small); color: var(--ink-2); }
+.state-p.tip { margin: var(--s-3) 0 0; }
+.gaps { margin-bottom: var(--s-2); }
+.evo-wait { font-size: var(--t-small); color: var(--ink-2); margin: calc(-1 * var(--s-2)) 0 var(--s-3); }
+.evo-wait b { color: var(--ink); }
+.state-p.tip .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; margin-left: 4px; vertical-align: 2px; color: var(--accent-ink); white-space: nowrap; text-transform: uppercase; }
+
+/* ===== Stufe 5 · Karte ===== */
+.hmap { border: 4px solid var(--frame); background: var(--surface-1); margin-bottom: var(--s-4); }
+.hmap svg { display: block; width: 100%; height: auto; }
+.hmap .land { fill: var(--surface-2); }
+.hmap .road { stroke: var(--ink-2); stroke-width: 4; fill: none; }
+.hmap .tunnel { stroke: var(--ink-2); stroke-width: 4; stroke-dasharray: 2 4; fill: none; }
+.hmap .sea { stroke: var(--info); stroke-width: 3; stroke-dasharray: 6 6; fill: none; }
+.hmap .road.on, .hmap .sea.on, .hmap .tunnel.on { stroke: var(--accent); stroke-width: 6; stroke-dasharray: none; }
+.hmap .town { fill: var(--ink); stroke: var(--frame); stroke-width: 2; }
+.hmap .town.on { fill: var(--accent); }
+.hmap .hit { stroke: transparent; stroke-width: 18; fill: transparent; cursor: pointer; }
+.hmap rect.hit { stroke: none; }
+.legend2 { display: flex; flex-wrap: wrap; gap: var(--s-3); font-size: var(--t-small); color: var(--ink-2); margin: calc(-1 * var(--s-2)) 0 var(--s-4); }
+.legend2 i { display: inline-block; width: 16px; height: 4px; vertical-align: 4px; margin-right: 4px; background: var(--ink-2); }
+.legend2 i.sq { width: 10px; height: 10px; background: var(--ink); vertical-align: 0; }
+.legend2 i.s { background: none; border-top: 3px dashed var(--info); height: 0; }
+.enc { display: grid; grid-template-columns: 48px 1fr auto; gap: var(--s-2); align-items: center; padding: 4px 0; }
+.enc + .enc { border-top: 2px dotted var(--line-soft); }
+.enc .thumb { --size: 48px; --w: 48px; }
+.enc .en { font-size: var(--t-body); }
+.enc .lv { font-size: var(--t-small); color: var(--info); }
+.enc .fq { font-size: var(--t-small); text-align: right; }
+.enc .fq small { display: block; color: var(--ink-2); font-size: var(--t-small); }
+.fq.hi { color: var(--good); } .fq.mid { color: var(--ink); } .fq.lo { color: var(--warn); }
+button.place { display: grid; grid-template-columns: 1fr 16px; align-items: center; gap: var(--s-2); width: 100%; text-align: left; color: inherit; font: inherit;
+  background: var(--surface-2); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); padding: 8px 10px; margin-bottom: var(--s-2); }
+.place .pn2 { font-size: var(--t-body); } .place .pd { font-size: var(--t-small); color: var(--ink-2); }
+.place .icon { color: var(--ink-2); }
+#catchBox > .box, #catchBox + .box, #catchBox + details { margin-top: var(--s-4); }
+.hmap .hit { stroke-width: 28; }
+.hmap .lbl { font-family: var(--text); font-size: var(--t-small); fill: var(--accent); paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; }
+.legend2 i.t { background: none; border-top: 4px dotted var(--ink-2); height: 0; }
+
+/* ===== Stufe 5b · Orts-Extras ===== */
+.itm { display: grid; grid-template-columns: 32px 1fr auto; gap: var(--s-2); align-items: center; padding: 4px 0; }
+.itm.solo { grid-template-columns: 1fr; }
+.itm + .itm { border-top: 2px dotted var(--line-soft); }
+.itm img { width: 32px; height: 32px; image-rendering: pixelated; }
+.itm .in { font-size: var(--t-body); }
+.itm .id { font-size: var(--t-small); color: var(--ink-2); }
+.itm .tmno { font-family: var(--pixel); font-size: var(--t-label); color: var(--info); margin-right: 6px; }
+.itm .tag { font-family: var(--pixel); font-size: var(--t-label); padding: 3px 5px; color: var(--accent-ink); text-transform: uppercase; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chips span { font-size: var(--t-small); padding: 2px 8px; border: 2px solid var(--line-soft); }
+.kv2 { font-size: var(--t-body); margin-bottom: var(--s-2); }
+.kv2 span { color: var(--ink-2); }
+.box h3 .type { margin: 0; }
+.place .gm { display: flex; gap: var(--s-2); align-items: center; }
+.place .gm .thumb { --size: 40px; --w: 40px; }
+.tm-where { font-size: var(--t-small); color: var(--info); }
+
+/* ===== Stufe 5c · antippbare Zeilen und Item-Steckbrief (Klick-Regel: heller Rahmen + Extrusion) ===== */
+button.enc.tap, button.itm.tap { width: 100%; text-align: left; color: inherit; font: inherit;
+  background: var(--surface-2); border: 3px solid var(--frame); box-shadow: 4px 4px 0 var(--extrude); padding: 4px 8px; margin-bottom: var(--s-2); }
+button.enc.tap { grid-template-columns: 48px 1fr auto 16px; }
+button.itm.tap { grid-template-columns: 32px 1fr auto 16px; }
+button.enc.tap + button.enc.tap, button.itm.tap + button.itm.tap, .itm + button.itm.tap { border-top: 3px solid var(--frame); }
+.tap > .icon { color: var(--ink-2); }
+.chips.tap button { font: inherit; font-size: var(--t-small); color: var(--ink); padding: 2px 10px; min-height: 44px;
+  background: var(--surface-2); border: 2px solid var(--frame); box-shadow: 3px 3px 0 var(--extrude); }
+#itemDialog .big { display: flex; gap: var(--s-3); align-items: center; margin: var(--s-2) 0 var(--s-3); }
+#itemDialog .big img { width: 64px; height: 64px; image-rendering: pixelated; background: var(--surface-2); border: 2px solid var(--line-soft); }
+#itemDialog .bn { font-size: var(--t-big); }
+#itemDialog .lbl { font-family: var(--pixel); font-size: var(--t-label); color: var(--ink-2); text-transform: uppercase; margin-bottom: var(--s-1); }
+#itemDialog .also { font-size: var(--t-small); color: var(--info); margin-bottom: var(--s-2); }
+button.itm.tap > div { min-width: 0; }
+button.itm.tap .tag { display: inline-block; margin-top: 4px; }
